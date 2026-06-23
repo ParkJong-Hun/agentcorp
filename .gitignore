@@ -1,0 +1,21 @@
+# ── AgentCorp 런타임 데이터 ──────────────────────────
+.bus/                    # 이벤트 버스(이벤트/슬롯/로그/audit/상태) — 전부 런타임 산출물
+scratch_demo/            # 데모에서 에이전트가 만든 결과물
+nohup.out                # supervisor 백그라운드 기동 시 남는 출력
+
+# ── 로컬 설정 (예시 파일은 추적, 실제 설정은 무시) ──────
+.claude/settings.json    # .claude/settings.json.example 을 복사해 쓰는 로컬 설정
+.claude/settings.local.json
+
+# ── Python ───────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ── OS / 에디터 ──────────────────────────────────────
+.DS_Store
+*.swp
+.idea/
+.vscode/

@@ -1,0 +1,44 @@
+{
+  "//": "이 파일을 .claude/settings.json 으로 복사하세요. 세션은 ./peer.sh 로 띄우면 AGENTCORP_AS 등이 자동 설정됩니다.",
+  "//park": "park 모드를 쓰면 Stop 훅이 AGENTCORP_PARK_TIMEOUT(기본 60s)만큼 버스에서 대기하므로, 아래 timeout 은 그보다 커야 합니다.",
+  "//perm": "무인 운영 시 매번 묻지 않도록 permissions.allow 를 채우거나, ./peer.sh --perm bypass|dangerous 로 띄우세요. 권한을 넓힐수록 위험도 커집니다.",
+  "permissions": {
+    "allow": [
+      "Bash(python3 *agentcorp.py*)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/hooks/stop_drain.py\"", "timeout": 120 }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "",
+        "hooks": [
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/hooks/log_activity.py\"", "timeout": 10 }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "matcher": "",
+        "hooks": [
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/hooks/log_activity.py\"", "timeout": 10 }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/hooks/log_activity.py\"", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}
